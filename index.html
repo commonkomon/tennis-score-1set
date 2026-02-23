@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tennis Score App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Tennis Score</h1>
+
+  <!-- プレイヤー名入力 -->
+  <div class="names">
+    <div>
+      <input type="text" id="nameA" placeholder="Player A">
+    </div>
+    <div>
+      <input type="text" id="nameB" placeholder="Player B">
+    </div>
+  </div>
+
+  <!-- ゲーム数 -->
+  <div class="games">
+    <div>
+      <h3 id="displayNameA">Player A</h3>
+      <h2 id="gameA">0</h2>
+    </div>
+    <div>
+      <h3 id="displayNameB">Player B</h3>
+      <h2 id="gameB">0</h2>
+    </div>
+  </div>
+
+  <!-- ポイント表示 -->
+  <div class="scoreboard">
+    <div>
+      <h2 id="scoreA">0</h2>
+      <button onclick="addPoint('A')">ポイント</button>
+    </div>
+
+    <div>
+      <h2 id="scoreB">0</h2>
+      <button onclick="addPoint('B')">ポイント</button>
+    </div>
+  </div>
+
+  <!-- Undoボタン -->
+  <div class="controls">
+    <button onclick="undoPoint()">1ポイント戻す</button>
+  </div>
+
+  <script>
+    function getPlayerName(player) {
+      if (player === 'A') {
+        return document.getElementById("nameA").value || "Player A";
+      } else {
+        return document.getElementById("nameB").value || "Player B";
+      }
+    }
+
+    document.getElementById("nameA").addEventListener("input", function() {
+      document.getElementById("displayNameA").textContent =
+        this.value || "Player A";
+    });
+
+    document.getElementById("nameB").addEventListener("input", function() {
+      document.getElementById("displayNameB").textContent =
+        this.value || "Player B";
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
